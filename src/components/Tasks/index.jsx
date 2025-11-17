@@ -8,13 +8,14 @@ import { Button } from '../Button';
 import { FaPlus } from 'react-icons/fa';
 
 export function Task() {
+    const API_URL = process.env.REACT_APP_API_URL;
     const [tasks, setTasks] = useState([]);
     const [task, setTask] = useState('');
 
     
     const fetchTasks = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/tasks');
+        const response = await axios.get(`${API_URL}/api/tasks`);
         setTasks(response.data);
       } catch (error) {
   
@@ -28,7 +29,7 @@ export function Task() {
         return;
       }
 
-      await axios.post('http://localhost:8000/api/tasks', {
+      await axios.post(`${API_URL}/api/tasks`, {
           description: task
         }
       );
@@ -37,14 +38,14 @@ export function Task() {
     }
 
     const updateTask = async (task) => {
-      await axios.put(`http://localhost:8000/api/tasks/${task._id}`, {
+      await axios.put(`${API_URL}/api/tasks/${task._id}`, {
         description: task.description,
         isCompleted: !task.isCompleted
       })
     }
 
     const deleteTask = async (task) => {
-      await axios.delete(`http://localhost:8000/api/tasks/${task._id}`);
+      await axios.delete(`${API_URL}/api/tasks/${task._id}`);
     }
   
     useEffect(() => {
