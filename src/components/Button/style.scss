@@ -1,0 +1,16 @@
+.btn {
+    background: linear-gradient(50deg, #4bb8a9 20%, #8859e0 90%);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-transparent {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}

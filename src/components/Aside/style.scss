@@ -1,0 +1,20 @@
+.aside {
+    background-color: black;
+
+    .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+
+        img {
+            width: 100px;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .aside {
+        display: none;
+    }
+}
